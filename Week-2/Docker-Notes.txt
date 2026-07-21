@@ -1,0 +1,132 @@
+DOCKER CONCEPTS: DOCKERFILE, IMAGE, CONTAINER
+================================================
+
+1. Dockerfile
+--------------
+What is it?
+A Dockerfile is a recipe that tells Docker how to build an image.
+
+Think of it like:
+A recipe for making a pizza.
+
+The recipe contains instructions:
+
+Take dough
+  ↓
+Add cheese
+  ↓
+Bake
+
+The recipe is not the pizza.
+It just explains how to make one.
+
+In our project:
+
+FROM python:3.13-slim
+WORKDIR /app
+COPY . .
+RUN pip install -r requirements.txt
+CMD ["python", "app.py"]
+
+These are simply instructions.
+
+
+2. Docker Image
+-----------------
+What is it?
+A Docker image is the finished package created from the Dockerfile.
+
+Think of it like:
+The pizza after it's baked.
+
+It contains everything.
+
+Linux
+  +
+Python
+  +
+Flask
+  +
+SecureBank
+  ↓
+Docker Image
+
+Notice:
+It is NOT running.
+It is simply waiting.
+
+You can see it by running:
+
+docker images
+
+
+3. Docker Container
+----------------------
+What is it?
+A container is a running instance of an image.
+
+Think of it like:
+
+Recipe
+  ↓
+Pizza
+  ↓
+Someone eating the pizza
+
+The pizza is being used.
+That's a container.
+
+In Docker:
+
+Docker Image
+  ↓
+docker run
+  ↓
+Docker Container
+
+Now the application is alive.
+
+
+ONE SIMPLE ANALOGY
+====================
+Imagine you're building a gaming PC.
+
+Dockerfile
+The instruction manual.
+
+Install motherboard
+  ↓
+Install RAM
+  ↓
+Install SSD
+  ↓
+Install Windows
+
+Docker Image
+The completed PC.
+It is assembled.
+But it's OFF.
+
+Docker Container
+Press the power button.
+Now the PC is running.
+
+
+COMPLETE FLOW
+================
+This diagram is worth memorizing because you'll use it throughout your DevSecOps career:
+
+Write Dockerfile
+      │
+      ▼
+docker build
+      │
+      ▼
+Docker Image
+      │
+docker run
+      ▼
+Docker Container
+      │
+      ▼
+Application Running
